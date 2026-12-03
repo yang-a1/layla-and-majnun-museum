@@ -56,6 +56,31 @@
       font-size: clamp(13px, 1vw, 18px);
       opacity: 0.75;
     }
+    .continue {
+      display: block;
+      width: fit-content;
+      margin: 4vh auto 0;
+      font-weight: 600;
+      font-size: clamp(14px, 1.3vw, 24px);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #fff;
+      background: #ab1f23;
+      border: 2px solid #c9a24b;
+      outline: 1px solid rgba(255,255,255,0.7);
+      outline-offset: 4px;
+      border-radius: 999px;
+      padding: 0.55em 1.8em 0.55em 2.1em;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s, visibility 0.8s, background 0.25s, color 0.25s, transform 0.25s;
+    }
+    .continue.show { opacity: 1; visibility: visible; }
+    .continue:hover,
+    .continue:focus-visible { background: #c9a24b; color: #ab1f23; transform: scale(1.05); }
+
     .back {
       position: fixed;
       top: 2.5vh;
@@ -79,6 +104,7 @@
       <p class="typed" aria-hidden="true"><span id="typed"></span><span class="cursor"></span></p>
     </div>
     <div class="skip" id="skip">Click anywhere to skip</div>
+    <a class="continue" id="continue" href="map.html">Continue to the map</a>
   </main>
 
   <script>
@@ -91,7 +117,8 @@
     function finish() {
       clearTimeout(timer);
       out.textContent = text;
-      skip.style.visibility = "hidden";
+      skip.style.display = "none";
+      document.getElementById("continue").classList.add("show");
     }
 
     function type() {

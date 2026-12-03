@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layla and Majnun Museum</title>
+  <style>
+    html, body { margin: 0; padding: 0; background: #000; }
+    .home { position: relative; }
+    .home img { display: block; width: 100%; height: auto; }
+
+    /* Invisible clickable area over the button in the image.
+       Use percentages so it stays aligned at any screen size. */
+    .enter-btn {
+      position: absolute;
+      left: 40%;    /* distance from left edge of image */
+      top: 70%;     /* distance from top edge of image */
+      width: 20%;   /* button width */
+      height: 8%;   /* button height */
+      cursor: pointer;
+      /* outline: 2px solid red; */  /* uncomment while lining it up */
+    }
+  </style>
+</head>
+<body>
+  <div class="home">
+    <img src="assets/home_page.png" alt="Layla and Majnun Museum home page">
+    <a class="enter-btn" href="gallery.html" aria-label="Enter the museum"></a>
+  </div>
+</body>
+</html>

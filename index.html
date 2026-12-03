@@ -3,29 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Layla and Majnun Museum</title>
+  <title>Museum of Layla and Majnun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
   <style>
-    html, body { margin: 0; padding: 0; background: #000; }
+    html, body { margin: 0; padding: 0; background: #ab1f23; }
     .home { position: relative; }
     .home img { display: block; width: 100%; height: auto; }
 
-    /* Invisible clickable area over the button in the image.
-       Use percentages so it stays aligned at any screen size. */
-    .enter-btn {
+    /* Explore button, centered under "Majnun".
+       Positions are percentages of the image, so it stays in place at any screen size.
+       To move it: change left (horizontal center) and top (vertical center). */
+    .explore-btn {
       position: absolute;
-      left: 40%;    /* distance from left edge of image */
-      top: 70%;     /* distance from top edge of image */
-      width: 20%;   /* button width */
-      height: 8%;   /* button height */
-      cursor: pointer;
-      /* outline: 2px solid red; */  /* uncomment while lining it up */
+      left: 50%;
+      top: 73%;
+      transform: translate(-50%, -50%);
+
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      font-size: max(1.5vw, 15px);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #fff;
+
+      background: #ab1f23;                 /* same red as the background */
+      border: 2px solid #c9a24b;           /* gold, matching the mandalas */
+      outline: 1px solid rgba(255,255,255,0.7);
+      outline-offset: 4px;
+      border-radius: 999px;
+      padding: 0.55em 1.8em 0.55em 2.1em;  /* extra left pad balances letter-spacing */
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      transition: background 0.25s, color 0.25s, transform 0.25s;
+    }
+    .explore-btn:hover,
+    .explore-btn:focus-visible {
+      background: #c9a24b;
+      color: #ab1f23;
+      transform: translate(-50%, -50%) scale(1.05);
     }
   </style>
 </head>
 <body>
   <div class="home">
-    <img src="assets/home_page.png?v=2" alt="Layla and Majnun Museum home page">
-    <a class="enter-btn" href="gallery.html" aria-label="Enter the museum"></a>
+    <img src="assets/home_page.png?v=3" alt="Museum of Layla and Majnun" fetchpriority="high">
+    <a class="explore-btn" href="introduction.html">Explore</a>
   </div>
 </body>
 </html>

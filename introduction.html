@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introduction · Museum of Layla and Majnun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #ab1f23 url("assets/introduction.png?v=1") center / cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      color: #fff;
+    }
+
+    .intro {
+      width: min(62vw, 1100px);
+      padding: 6vh 0;
+    }
+
+    /* The typed text. The hidden full copy reserves the space so the page
+       doesn't jump around while typing. */
+    .typer { position: relative; }
+    .typer .full,
+    .typer .typed {
+      font-size: clamp(16px, 1.45vw, 28px);
+      line-height: 1.6;
+      text-align: justify;
+      margin: 0;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.45);  /* keeps white text readable on busy art */
+    }
+    .typer .full { visibility: hidden; }
+    .typer .typed { position: absolute; inset: 0; }
+
+    .cursor {
+      display: inline-block;
+      width: 0.08em;
+      height: 1em;
+      margin-left: 2px;
+      background: #fff;
+      vertical-align: -0.12em;
+      animation: blink 0.9s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .skip {
+      margin-top: 2.5vh;
+      text-align: right;
+      font-style: italic;
+      font-size: clamp(13px, 1vw, 18px);
+      opacity: 0.75;
+    }
+    .back {
+      position: fixed;
+      top: 2.5vh;
+      left: 2.5vw;
+      color: #fff;
+      text-decoration: none;
+      font-size: clamp(14px, 1.1vw, 20px);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.45);
+    }
+    .back:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← Home</a>
+
+  <main class="intro">
+    <div class="typer">
+      <p class="full" id="full">The Museum of Layla and Majnun presents an exhibition of objects and interpretive images from the story of Layla and Majnun, best known through the 12th-century Persian poet Nizami Ganjavi's retelling, including two 16th-century Safavid manuscript folios. Our goal is to understand the perspective of our titular lovers. In brief: Layla and Majnun are star-crossed lovers whose union is forbidden by Layla's family and social convention, which judges Majnun a madman. Majnun, from a chiefly household, retreats to the desert as a hermit, surrounds himself with animals, and pours his love into poetry that circulates widely and only deepens his public reputation for madness. Though the two never come together, and Layla eventually dies, Majnun devotes himself to her until his death at her tomb. Majnun offers a fascinating case study in madness and how it was perceived in the medieval Middle East, and this exhibit develops ideas about societal perception while examining Majnun's psyche more closely. Note that many images here are interpretive projections rather than factual documentation. Enjoy.</p>
+      <p class="typed" aria-hidden="true"><span id="typed"></span><span class="cursor"></span></p>
+    </div>
+    <div class="skip" id="skip">Click anywhere to skip</div>
+  </main>
+
+  <script>
+    const text = document.getElementById("full").textContent;
+    const out = document.getElementById("typed");
+    const skip = document.getElementById("skip");
+    const SPEED = 22;   // milliseconds per character: lower = faster
+    let i = 0, timer;
+
+    function finish() {
+      clearTimeout(timer);
+      out.textContent = text;
+      skip.style.visibility = "hidden";
+    }
+
+    function type() {
+      if (i >= text.length) return finish();
+      out.textContent = text.slice(0, ++i);
+      const ch = text[i - 1];
+      // Short pause after punctuation so it reads naturally
+      const delay = ".:".includes(ch) ? SPEED * 14 : ch === "," ? SPEED * 6 : SPEED;
+      timer = setTimeout(type, delay);
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("a")) finish();
+    });
+
+    // Skip the animation for people who have reduced motion turned on
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) finish();
+    else timer = setTimeout(type, 600);
+  </script>
+</body>
+</html>

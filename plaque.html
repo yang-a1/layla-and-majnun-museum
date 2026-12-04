@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plaque · Museum of Layla and Majnun</title>
+  <link rel="preload" as="image" href="assets/plaque.webp?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="site.js?v=1" defer></script>
+  <style>
+    /* Scrolling text area, placed over the cream paper in plaque.png.
+       Positions are % of the image; adjust if the plaque image changes. */
+    .paper {
+      position: absolute;
+      left: 31.2%;
+      top: 5.1%;
+      width: 37.5%;
+      height: 91%;
+      box-sizing: border-box;
+      padding: 3.2cqw 3cqw 2cqw;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      color: #3b1f12;
+      font-size: max(1.12cqw, 13px);
+      line-height: 1.55;
+      scrollbar-width: thin;
+      scrollbar-color: #a8743f transparent;
+      /* soft fade at the bottom hints that there's more to scroll */
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3cqw), transparent);
+              mask-image: linear-gradient(to bottom, #000 calc(100% - 3cqw), transparent);
+    }
+    .paper.at-end { -webkit-mask-image: none; mask-image: none; }
+    .paper::-webkit-scrollbar { width: 6px; }
+    .paper::-webkit-scrollbar-thumb { background: #a8743f; border-radius: 3px; }
+
+    .paper h1 {
+      margin: 0 0 0.4em;
+      font-size: 1.85em;
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+      color: var(--red-dark);
+    }
+    .paper .object {
+      text-align: center;
+      font-size: 0.95em;
+      padding-bottom: 0.9em;
+      margin-bottom: 1.1em;
+      border-bottom: 1px solid #c9a24b;
+    }
+    .paper p { margin: 0 0 1em; text-align: justify; hyphens: auto; }
+    .paper strong { font-weight: 700; }
+    .paper h2 {
+      margin: 1.6em 0 0.5em;
+      font-size: 1.25em;
+      font-weight: 700;
+      color: var(--red-dark);
+      border-top: 1px solid #c9a24b;
+      padding-top: 0.9em;
+    }
+    .paper .refs { list-style: none; padding: 0; margin: 0; font-size: 0.88em; }
+    .paper .refs li { padding-left: 2em; text-indent: -2em; margin-bottom: 0.6em; }  /* hanging indent */
+    .paper a { color: var(--red); word-break: break-all; }
+
+    .scroll-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 1.5%;
+      transform: translateX(-50%);
+      font-style: italic;
+      font-size: max(0.95cqw, 11px);
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+  </style>
+</head>
+<body>
+  <!-- One page for every plaque.
+       plaque.html?p=food  shows the text in  plaques/food.html  and goes back to  food.html -->
+  <header class="topbar">
+    <a class="title" href="index.html">Museum of Layla and Majnun</a>
+    <nav>
+      <a href="#" id="back">← Back to exhibit</a>
+      <a href="index.html">Home</a>
+      <a href="introduction.html">Introduction</a>
+      <a href="map.html" aria-current="page">Map</a>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <div class="frame">
+      <img src="assets/plaque.webp?v=1" alt="" fetchpriority="high">
+      <article class="paper" id="paper" tabindex="0">Loading…</article>
+      <div class="scroll-hint" id="hint">Scroll to read more ↓</div>
+    </div>
+  </main>
+
+  <script>
+    // Read ?p=name from the URL (letters, numbers, _ and - only)
+    const name = (new URLSearchParams(location.search).get("p") || "").replace(/[^\w-]/g, "");
+    const paper = document.getElementById("paper");
+    const hint = document.getElementById("hint");
+    document.getElementById("back").href = `${name}.html`;
+    document.addEventListener("keydown", e => { if (e.key === "Escape") location.href = `${name}.html`; });
+
+    // Hide the fade + hint once the reader reaches the bottom
+    function checkEnd() {
+      const end = paper.scrollTop + paper.clientHeight >= paper.scrollHeight - 4;
+      paper.classList.toggle("at-end", end);
+      hint.style.opacity = end ? 0 : 1;
+    }
+    paper.addEventListener("scroll", checkEnd);
+
+    fetch(`plaques/${name}.html?v=1`)
+      .then(r => { if (!r.ok) throw r; return r.text(); })
+      .then(html => {
+        paper.innerHTML = html;
+        const h1 = paper.querySelector("h1");
+        if (h1) document.title = `${h1.textContent} · Plaque`;
+        checkEnd();
+      })
+      .catch(() => { paper.textContent = "This plaque's text hasn't been added yet."; checkEnd(); });
+  </script>
+</body>
+</html>

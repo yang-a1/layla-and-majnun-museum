@@ -8,7 +8,68 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <style>
+    /* ---------- Map hotspots ----------
+       Each object on the map has an invisible box (.spot) placed with % positions.
+       Hovering an object OR its line in the legend highlights both. */
+    .spot {
+      position: absolute;
+      box-sizing: border-box;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    a.spot { cursor: pointer; }
+    .spot.soon { cursor: default; }
+
+    .spot.lit {
+      border-color: var(--gold);
+      background: rgba(201, 162, 75, 0.14);
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.85), 0 0 18px 4px rgba(201,162,75,0.55);
+    }
+    .spot.soon.lit {
+      border-style: dashed;
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.85);
+    }
+
+    /* Name label that appears under a highlighted object */
+    .tip {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 0.6cqw);
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: max(1.05cqw, 12px);
+      font-weight: 600;
+      color: #fff;
+      background: var(--red);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 0.25em 0.9em;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 5;
+    }
+    .spot.lit .tip { opacity: 1; }
+    /* Objects near the bottom edge show their label above instead */
+    .spot[data-item="2"] .tip, .spot[data-item="5"] .tip, .spot[data-item="6"] .tip, .spot[data-item="8"] .tip {
+      top: auto;
+      bottom: calc(100% + 0.6cqw);
+    }
+
+    .hint {
+      position: absolute;
+      right: 1.5%;
+      bottom: 1.5%;
+      font-style: italic;
+      font-size: max(1cqw, 12px);
+      color: #7d1417;
+      opacity: 0.8;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -21,10 +82,65 @@
   </header>
 
   <main class="stage">
-    <!-- Later, clickable rooms go inside .frame with % positions, like the Explore button -->
-    <div class="frame">
+    <div class="frame" id="map">
       <img src="assets/map.webp?v=1" alt="Map of the Museum of Layla and Majnun" fetchpriority="high">
+
+      <!-- Hotspots: positions are % of the map image (left/top = corner, width/height = size).
+           To make an object clickable: change its <div> to <a>, add href="page.html",
+           remove class "soon" and tabindex, and add data-prefetch="assets/its_image.webp". -->
+      <div class="spot object soon" data-item="1" style="left:42.71%;top:65.56%;width:7.92%;height:9.63%" tabindex="0" aria-label="Shackles (coming soon)"><span class="tip">Shackles (coming soon)</span></div>
+      <div class="spot legend soon" data-item="1" style="left:14.48%;top:8.15%;width:7.50%;height:3.61%" tabindex="0" aria-label="Shackles (coming soon)"></div>
+      <div class="spot object soon" data-item="2" style="left:55.10%;top:77.22%;width:5.62%;height:18.33%" tabindex="0" aria-label="Attire of Nawfal ibn Musahiq (coming soon)"><span class="tip">Attire of Nawfal ibn Musahiq (coming soon)</span></div>
+      <div class="spot legend soon" data-item="2" style="left:14.48%;top:13.24%;width:27.29%;height:5.09%" tabindex="0" aria-label="Attire of Nawfal ibn Musahiq (coming soon)"></div>
+      <div class="spot object soon" data-item="3" style="left:66.88%;top:20.37%;width:5.10%;height:13.33%" tabindex="0" aria-label="Bridal burial clothes of Layla (coming soon)"><span class="tip">Bridal burial clothes of Layla (coming soon)</span></div>
+      <div class="spot legend soon" data-item="3" style="left:14.48%;top:19.44%;width:27.50%;height:3.89%" tabindex="0" aria-label="Bridal burial clothes of Layla (coming soon)"></div>
+      <div class="spot object soon" data-item="4" style="left:63.23%;top:56.11%;width:7.40%;height:14.81%" tabindex="0" aria-label="Majnun at the Kaaba (coming soon)"><span class="tip">Majnun at the Kaaba (coming soon)</span></div>
+      <div class="spot legend soon" data-item="4" style="left:14.48%;top:24.35%;width:27.08%;height:5.28%" tabindex="0" aria-label="Majnun at the Kaaba (coming soon)"></div>
+      <div class="spot object soon" data-item="5" style="left:63.85%;top:76.67%;width:7.29%;height:16.11%" tabindex="0" aria-label="Layla's letter is delivered to Majnun (coming soon)"><span class="tip">Layla's letter is delivered to Majnun (coming soon)</span></div>
+      <div class="spot legend soon" data-item="5" style="left:43.02%;top:7.96%;width:22.81%;height:5.37%" tabindex="0" aria-label="Layla's letter is delivered to Majnun (coming soon)"></div>
+      <a class="spot object" data-item="6" style="left:72.08%;top:64.63%;width:8.65%;height:16.85%" href="food.html" data-prefetch="assets/food_exhibit.webp?v=1" aria-label="Food of Majnun in the wilderness"><span class="tip">Food of Majnun in the wilderness</span></a>
+      <a class="spot legend" data-item="6" style="left:43.02%;top:13.70%;width:19.06%;height:3.89%" href="food.html" data-prefetch="assets/food_exhibit.webp?v=1" aria-label="Food of Majnun in the wilderness"></a>
+      <div class="spot object soon" data-item="7" style="left:30.00%;top:61.67%;width:10.42%;height:12.96%" tabindex="0" aria-label="Majnun's poems (coming soon)"><span class="tip">Majnun's poems (coming soon)</span></div>
+      <div class="spot legend soon" data-item="7" style="left:43.02%;top:18.80%;width:10.99%;height:3.89%" tabindex="0" aria-label="Majnun's poems (coming soon)"></div>
+      <div class="spot object soon" data-item="8" style="left:31.67%;top:78.70%;width:7.40%;height:15.46%" tabindex="0" aria-label="Cypress tree (coming soon)"><span class="tip">Cypress tree (coming soon)</span></div>
+      <div class="spot legend soon" data-item="8" style="left:43.02%;top:24.07%;width:9.17%;height:3.89%" tabindex="0" aria-label="Cypress tree (coming soon)"></div>
+      <div class="spot object soon" data-item="9" style="left:75.52%;top:19.63%;width:5.83%;height:15.93%" tabindex="0" aria-label="Fossilized dog remains (coming soon)"><span class="tip">Fossilized dog remains (coming soon)</span></div>
+      <div class="spot legend soon" data-item="9" style="left:66.15%;top:7.78%;width:13.54%;height:3.70%" tabindex="0" aria-label="Fossilized dog remains (coming soon)"></div>
+
+      <div class="hint">Hover over an object · click to visit</div>
     </div>
   </main>
+
+  <script>
+    const spots = document.querySelectorAll(".spot");
+    const prefetched = new Set();
+
+    function light(item, on) {
+      document.querySelectorAll(`.spot[data-item="${item}"]`)
+        .forEach(s => s.classList.toggle("lit", on));
+    }
+
+    // Start downloading an exhibit's image as soon as someone hovers it,
+    // so the page is ready by the time they click.
+    function prefetch(el) {
+      const url = el.dataset.prefetch;
+      if (!url || prefetched.has(url)) return;
+      prefetched.add(url);
+      const link = document.createElement("link");
+      link.rel = "prefetch";
+      link.href = url;
+      document.head.appendChild(link);
+    }
+
+    spots.forEach(s => {
+      const on  = () => { light(s.dataset.item, true);  prefetch(s); };
+      const off = () => light(s.dataset.item, false);
+      s.addEventListener("mouseenter", on);
+      s.addEventListener("mouseleave", off);
+      s.addEventListener("focus", on);
+      s.addEventListener("blur", off);
+      s.addEventListener("touchstart", on, { passive: true });
+    });
+  </script>
 </body>
 </html>

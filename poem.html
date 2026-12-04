@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Replica of Majnun’s Poems to Layla · Museum of Layla and Majnun</title>
+  <link rel="preload" as="image" href="assets/poem.webp?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="site.js?v=1" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="title" href="index.html">Museum of Layla and Majnun</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="introduction.html">Introduction</a>
+      <a href="map.html" aria-current="page">Map</a>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <div class="frame">
+      <img src="assets/poem.webp?v=1" alt="Exhibit 7: Replica of Majnun’s Poems to Layla" fetchpriority="high">
+
+      <!-- Plaque: opens plaque.html?p=poem, which shows the text in plaques/poem.html -->
+      <a class="spot" href="plaque.html?p=poem" data-prefetch="assets/plaque.webp?v=1"
+         style="left:63.91%;top:65.74%;width:8.91%;height:34.26%">
+        <span class="tip up">Read the plaque</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

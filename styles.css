@@ -1,0 +1,119 @@
+/* Shared styles for every page of the Museum of Layla and Majnun */
+
+:root {
+  --red: #ab1f23;
+  --red-dark: #7d1417;
+  --gold: #c9a24b;
+  --nav-h: 60px;
+  --pad: 22px;          /* space around the framed image */
+}
+
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background: var(--red-dark);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: #fff;
+}
+
+/* ---------- Top navigation bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-h);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  background: var(--red);
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+}
+.topbar .title {
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topbar nav { display: flex; gap: 6px; }
+.topbar nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.topbar nav a:hover,
+.topbar nav a:focus-visible { border-color: var(--gold); }
+.topbar nav a[aria-current="page"] { background: var(--gold); color: var(--red); }
+
+/* On narrow screens, drop the title so the buttons fit */
+@media (max-width: 640px) {
+  .topbar { justify-content: center; padding: 0 10px; }
+  .topbar .title { display: none; }
+  .topbar nav a { font-size: 13px; padding: 6px 10px; letter-spacing: 0.1em; }
+}
+
+/* ---------- Framed image area ---------- */
+/* The image is shrunk to fit the screen below the bar, never cropped. */
+.stage {
+  min-height: calc(100vh - var(--nav-h));
+  box-sizing: border-box;
+  padding: var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.frame {
+  /* Image proportions (width / height). Canva 1920x1080 = 1.7778.
+     If a page's image has a different shape, override --ratio on that page. */
+  --ratio: 1.7778;
+  width: min(
+    calc(100vw - 2 * var(--pad) - 12px),
+    calc((100vh - var(--nav-h) - 2 * var(--pad) - 12px) * var(--ratio))
+  );
+  position: relative;            /* anything placed inside uses % of the image */
+  container-type: inline-size;   /* lets text inside scale with the image (cqw units) */
+  line-height: 0;
+  border: 3px solid var(--gold);
+  outline: 1px solid rgba(255,255,255,0.75);
+  outline-offset: 5px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+.frame > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.frame > *:not(img) { line-height: normal; }
+
+/* ---------- Gold-ringed button (Explore, Continue) ---------- */
+.museum-btn {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: max(1.5cqw, 13px);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--red);
+  border: 2px solid var(--gold);
+  outline: 1px solid rgba(255,255,255,0.7);
+  outline-offset: 4px;
+  border-radius: 999px;
+  padding: 0.55em 1.8em 0.55em 2.1em;  /* extra left pad balances letter-spacing */
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  transition: background 0.25s, color 0.25s, transform 0.25s, opacity 0.8s, visibility 0.8s;
+}
+.museum-btn:hover,
+.museum-btn:focus-visible { background: var(--gold); color: var(--red); }

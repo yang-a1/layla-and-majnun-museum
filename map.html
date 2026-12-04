@@ -4,43 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Map · Museum of Layla and Majnun</title>
+  <link rel="preload" as="image" href="assets/map.webp?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-  <style>
-    html, body { margin: 0; padding: 0; background: #ab1f23; }
-    body { font-family: "Cormorant Garamond", Georgia, serif; }
-
-    .map { position: relative; }
-    .map img { display: block; width: 100%; height: auto; }
-
-    .nav {
-      position: fixed;
-      top: 2.5vh;
-      left: 2.5vw;
-      display: flex;
-      gap: 1.5em;
-      z-index: 10;
-    }
-    .nav a {
-      color: #fff;
-      text-decoration: none;
-      font-size: clamp(14px, 1.1vw, 20px);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.6);
-    }
-    .nav a:hover { text-decoration: underline; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1">
 </head>
 <body>
-  <nav class="nav">
-    <a href="index.html">← Home</a>
-    <a href="introduction.html">Introduction</a>
-  </nav>
+  <header class="topbar">
+    <a class="title" href="index.html">Museum of Layla and Majnun</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="introduction.html">Introduction</a>
+      <a href="map.html" aria-current="page">Map</a>
+    </nav>
+  </header>
 
-  <div class="map">
-    <img src="assets/map.webp?v=1" alt="Map of the Museum of Layla and Majnun" fetchpriority="high">
-  </div>
+  <main class="stage">
+    <!-- Later, clickable rooms go inside .frame with % positions, like the Explore button -->
+    <div class="frame">
+      <img src="assets/map.webp?v=1" alt="Map of the Museum of Layla and Majnun" fetchpriority="high">
+    </div>
+  </main>
 </body>
 </html>

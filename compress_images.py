@@ -1,8 +1,3 @@
-"""Convert every PNG in assets/ to a smaller WebP (max 1920px wide).
-
-Run from the project folder:  python compress_images.py
-Re-run it whenever you replace a PNG.
-"""
 from pathlib import Path
 from PIL import Image
 

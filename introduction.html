@@ -29,9 +29,10 @@
     }
     .typer p {
       margin: 0;
-      font-size: 1.45cqw;
+      font-size: 1.35cqw;
       line-height: 1.6;
       text-align: justify;
+      white-space: pre-line;   /* keeps the paragraph breaks in the text */
       text-shadow: 0 1px 6px rgba(0,0,0,0.45);
     }
     .typer .full { visibility: hidden; }        /* reserves space so nothing jumps */
@@ -89,7 +90,13 @@
       <img src="assets/introduction.webp?v=1" alt="" fetchpriority="high">
       <div class="intro">
         <div class="typer">
-          <p class="full" id="full">The Museum of Layla and Majnun presents an exhibition of objects and interpretive images from the story of Layla and Majnun, best known through the 12th-century Persian poet Nizami Ganjavi's retelling, including two 16th-century Safavid manuscript folios. Our goal is to understand the perspective of our titular lovers. In brief: Layla and Majnun are star-crossed lovers whose union is forbidden by Layla's family and social convention, which judges Majnun a madman. Majnun, from a chiefly household, retreats to the desert as a hermit, surrounds himself with animals, and pours his love into poetry that circulates widely and only deepens his public reputation for madness. Though the two never come together, and Layla eventually dies, Majnun devotes himself to her until his death at her tomb. Majnun offers a fascinating case study in madness and how it was perceived in the medieval Middle East, and this exhibit develops ideas about societal perception while examining Majnun's psyche more closely. Note that many images here are interpretive projections rather than factual documentation. Enjoy.</p>
+          <p class="full" id="full">The Museum of Layla and Majnun has set up an exhibition showcasing objects and interpretive images from the 12th-century epic of Layla and Majnun by the Persian poet Nizami Ganjavi. Our goal is to understand the perspective of our titular lovers.
+
+As an overview of the story, Layla and Majnun are two star-crossed lovers. They are torn apart by the gossip of their peers and the disapproval of Layla's family, and their love is forbidden, but this doesn't stop them from loving each other. Majnun, coming from an esteemed household, becomes a hermit and dedicates himself to writing poetry for Layla. He and Layla never have the chance to be together, and Layla passes away, but Majnun stays devoted to her until his own death.
+
+Majnun provides an interesting case study of madness, especially how it was viewed in the medieval Middle East. This exhibit will develop some ideas about societal perceptions and try to examine more of Majnun's psyche, which you can learn about through the plaques next to each object. Please enjoy!
+
+Note: Some images are interpretive projections of history rather than factual documentation.</p>
           <p class="typed" aria-hidden="true"><span id="typed"></span><span class="cursor"></span></p>
         </div>
         <div class="below">
@@ -119,7 +126,7 @@
       out.textContent = text.slice(0, ++i);
       const ch = text[i - 1];
       // Short pause after punctuation so it reads naturally
-      const delay = ".:".includes(ch) ? SPEED * 14 : ch === "," ? SPEED * 6 : SPEED;
+      const delay = ".:!".includes(ch) ? SPEED * 14 : ch === "," ? SPEED * 6 : ch === "\n" ? 0 : SPEED;
       timer = setTimeout(type, delay);
     }
 

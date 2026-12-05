@@ -83,7 +83,7 @@ if (location.hash === "#edit") {
   dlg.className = "help";
   dlg.innerHTML = `
     <h2>How to get around</h2>
-    <p>Use the links at the top to go to Home, Introduction, or Map.</p>
+    <p>Use the buttons at the top to go to Home, Introduction, or Map.</p>
     <p>On the map, click an object to open its exhibit. In an exhibit, click the plaque to read about it.</p>
     <button type="button" class="close">Close</button>`;
   document.body.appendChild(dlg);
